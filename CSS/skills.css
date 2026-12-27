@@ -1,0 +1,273 @@
+@font-face {
+font-family : "Nothing You Could Do";
+src : url(https://d3syewzhvzylbl.cloudfront.net/fonts/google-fonts/nothingyoucoulddo/regular.woff2) format('woff2');
+}
+
+h1, h2, strong, a, p, dt, dd{
+    color: rgb(var(--dark-color));
+    transition: color ease-in-out var(--transition-delay);
+}
+
+section#skills {
+    height: 100%;
+    width: 100%;
+    margin: auto;
+    margin-top: 20vh;
+    margin-bottom: 0vh;
+}
+
+section#skills > div {
+    height: 100%;
+    width: 70vw;
+    margin: auto;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    grid-template-rows: 1fr 2fr 1fr;
+}
+
+section#skills > div > div{
+    margin: 3%;
+}
+
+section#skills div#title {
+    grid-column: 1;
+    grid-row: 1;
+    display: flex;
+}
+
+section#skills div#skillslist {
+    grid-column: 1;
+    grid-row: 2;
+    display: grid;
+    grid-template-rows: 1fr;
+}
+
+section#skills div#faith{
+    display: flex;
+    grid-column: 1;
+    grid-row: 3;
+}
+
+
+section#skills div#carousel {
+    height: 70vh;
+    margin-top: auto;
+    margin-bottom: auto;
+    grid-column: 2;
+    grid-row: 1 / span 3;
+    display: grid;
+}
+
+section#skills div#title > strong {
+    font-size: 5rem;
+    text-shadow: rgba(var(--dark-color), 0.3) -1rem 1rem 1rem;
+    align-self: center;
+    justify-self: center;
+    margin: auto;
+    margin-left: 3%;
+    margin-bottom: 3%;
+    font-family : "Nothing You Could Do";
+    font-weight: bolder;
+    transition: text-decoration-thickness ease-in-out 100ms, color ease-in-out var(--transition-delay), text-shadow ease-in-out var(--transition-delay);
+}
+
+section#skills div#title > strong:hover > :not(span#cursorType){
+    text-decoration-thickness: .2rem;
+}
+
+@keyframes cursor-repeat{
+    .2% {
+        visibility: visible;
+        font-size: 5rem;
+    }
+    80% {
+        visibility: visible;
+        font-size: 5rem;
+    }
+    81% {
+        visibility: hidden;
+        font-size: 0px;
+    }
+}
+
+strong span:not(span#cursorType) {
+    margin:auto;
+    text-decoration: underline;
+    text-decoration-thickness: 0px;
+    visibility: hidden;
+    font-size: 0px;
+    
+    transition: visibility ease-in-out 100ms, font-size ease-in-out 100ms, text-decoration-thickness ease-in-out 100ms;
+    --delay-func : calc( 0.3s + var(--n) * 1s);
+    transition-delay: var(--delay-func), var(--delay-func), 0s;
+    animation: cursor-repeat 10s infinite;
+    animation-delay: var(--delay-func);
+}
+
+@keyframes cursor-animation {
+    from {opacity: 1;}
+    49% {opacity: 1;}
+    50% {opacity: 0;}
+    99% {opacity: 0;}
+}
+
+
+strong span#cursorType {
+    animation: cursor-animation 1s infinite;
+    text-decoration: none;
+    margin-left: 2%;
+}
+
+section#skills div#skillslist > div {
+    grid-row: 1;
+}
+
+section#skills div#skillslist > div > p{
+    font-size: 150%;
+    font-weight: bold;
+}
+
+
+section#skills div#skillslist dd::before{
+    content: "∟ ";
+    opacity: .6;
+}
+
+section#skills div#skillslist dd{
+    font-style: italic;
+    margin-left: 7%;
+    opacity: .9;
+}
+
+section#skills div#faith > div#Button {
+    background: linear-gradient(90deg,rgba(237, 168, 83, 1) 0%, rgba(42, 155, 48, 1) 100%);
+    margin: auto;
+    margin-left: 0px;
+    margin-right: 0px;
+    border: solid .2rem;
+    border-radius: 100rem;
+    color: rgb(var(--dark-color));
+    display: flex;
+    width: calc(var(--faith-mode) * 30vw + 15vw * (1 - var(--faith-mode)));
+    transition: color ease-in-out var(--transition-delay), width ease-in-out 500ms;
+    table-layout:fixed; 
+    display: flex;
+}
+
+section#skills div#faith > div#Button > div {
+    position: absolute;
+    border-radius: 100rem;
+    width: 100%;
+    opacity: calc(1 - var(--faith-mode));
+    background-color: rgb(var(--light-color));
+    width: calc(var(--faith-mode) * 30vw + 15vw * (1 - var(--faith-mode)));
+    transition: opacity ease-in-out 300ms calc((1 - var(--faith-mode))*200ms), background-color ease-in-out var(--transition-delay), width ease-in-out 500ms;
+    display: flex;
+}
+
+section#skills div#faith > div#Button p{
+    white-space: nowrap;
+    font-size: 1rem;
+    margin-left: auto;
+    margin-right: auto;
+    align-self: center;
+    justify-self: center;
+}
+
+section#skills div#faith > div#Button > p {
+    opacity: calc(var(--faith-mode));
+    transition: opacity ease-in-out 300ms calc((var(--faith-mode))*200ms), color ease-in-out var(--transition-delay);
+}
+
+
+
+section#skills div#faith > p{
+    position: absolute;
+    margin: auto;
+}
+
+section#skills div#skillslist dt, section#skills div#skillslist dd {
+    color: rgb(
+        calc( ( (42)*var(--l)/100 + (237)*(1 - var(--l)/100) ) * var(--faith-mode) + (255*var(--dark-mode)) * (1 - var(--faith-mode)) ),
+        calc( ( (155)*var(--l)/100 + (168)*(1 - var(--l)/100) ) * var(--faith-mode) + (255*var(--dark-mode)) * (1 - var(--faith-mode)) ),
+        calc( ( (48)*var(--l)/100 + (83)*(1 - var(--l)/100) ) * var(--faith-mode) + (255*var(--dark-mode)) * (1 - var(--faith-mode)) ));
+}
+
+#carousel {
+    height: 100%;
+    display: flex;
+    overflow: hidden;
+}
+
+#carousel > div {
+    display: grid;
+}
+
+@keyframes CarouselScroll {
+    from {
+        transform: translate(0px);
+    }
+
+    to {
+        transform: translate(-50%);
+    }
+}
+
+@keyframes CarouselScrollOffset {
+    from {
+        margin-left: 0px;
+    }
+    to {
+        margin-left: -1%;
+    }
+}
+
+/*CarouselScroll linear 140s infinite, */
+.carouselLine {
+    height: 10vh;
+    display: flex;
+    width: 100%;    
+    animation: CarouselScroll 140s linear, CarouselScrollOffset ease-in-out;
+    animation-timeline: auto, scroll(root);
+}
+
+
+.carouselLine > div {
+    display: flex;
+    height: auto;
+    width: auto;
+    margin: 4px;
+    border-radius: 100rem;
+    border: solid 0.15rem;
+    color: rgb(var(--dark-color));
+    transition: color ease-in-out var(--transition-delay);
+    transform: border-color ease-in-out var(--transition-delay);
+    padding-left: 5vh;
+    padding-right: 5vh;
+}
+
+.carouselLine p{
+    margin: auto;
+    width: auto;
+    white-space: nowrap;
+    justify-self: center;
+    font-size: 3rem;
+    font-weight: 100;
+    font-style: italic;
+}
+
+.carouselLine > div > div:has(> img){
+    margin: 5%;
+    height: auto;
+    aspect-ratio: 1;
+    margin-left: .6vw;
+    display: flex;
+}
+.carouselLine > div > div > img{
+    max-height: 100%;
+    max-width: 100%;
+    margin: auto;
+    align-self: center;
+    justify-self: center;
+    object-fit: contain;
+}

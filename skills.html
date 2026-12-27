@@ -1,0 +1,115 @@
+<!doctype html>
+<html lang="fr">
+<head>
+    <meta charset="utf-8">
+    <title>Portfolio Antoine DAMBRINE</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="CSS/skills.css">
+    <script src="jquery.js"></script>
+    <link rel="stylesheet" href="https://pyscript.net/releases/2026.6.1/core.css" />
+    <script type="module" src="https://pyscript.net/releases/2026.6.1/core.js"></script>
+    <script>
+        $(function(){
+        $("#header").load("Header/header.html");
+        $("#footer").load("Footer/footer.html");
+        $("#cursor").load("Cursor/cursor.html");
+        });
+    </script>
+</head>
+<body>
+    <div id="cursor"></div>
+    <header id="header"></header>
+    <section id="skills">
+        <div>
+            <div id="title">
+                <strong class="spanSplit">Compétences</strong>
+                <script src="Scripts/SpanSplit.js"></script>
+            </div>
+            <div id="skillslist">
+                <div>
+                    <p>Electronique</p>
+                    <dl>
+                        <dt style="--l:40">Proteus</dt>
+                        <dt style="--l:90">Kicad</dt>
+                        <dt style="--l:10">Cadence</dt>
+                        <dt>PCB</dt>
+                            <dd style="--l:80">Conception</dd>
+                            <dd style="--l:50">Fabrication</dd>
+                            <dd style="--l:30">Maintenance</dd>
+                            <dd style="--l:20">CEM</dd>
+                        <dt>Environnement STM</dt>
+                            <dd style="--l:70">STMCubeMX</dd>
+                            <dd style="--l:70">STMCubeProg</dd>
+                    </dl>
+                </div>
+                <div>
+                    <p>Programmation</p>
+                    <dl>
+                        <dt style="--l:100">Python</dt>
+                            <dd style="--l:70">Numpy</dd>
+                            <dd style="--l:70">TKinter</dd>
+                            <dd style="--l:100">Pygame</dd>
+                            <dd style="--l:15">PyTorch</dd>
+                            <dd>et bien plus</dd>
+                        <dt style="--l:60">C</dt>
+                        <dt>Web</dt>
+                            <dd style="--l:40">HTML</dd>
+                            <dd style="--l:50">CSS</dd>
+                            <dd style="--l:20">JS</dd>
+                        <dt>DataBase</dt>
+                            <dd style="--l:70">SQL</dd>
+                            <dd style="--l:70">SQLite</dd>
+                    </dl>
+                </div>
+                <div>
+                    <p>Mecanique</p>
+                    <dl>
+                        <dt style="--l:40">Impression 3D</dt>
+                        <dt>CAO</dt>
+                            <dd style="--l:20">SolidWorks</dd>
+                            <dd style="--l:75">OnShape</dd>
+                    </dl>
+                </div>
+            </div>
+            <div id="faith">
+                
+                <div id="Button">
+                    <p>Initié</p>
+                    <div>
+                        <p>Afficher le niveau d'expertise</p>
+                        <script>
+                            var r = document.querySelector(':root');
+                            var rs = getComputedStyle(r);
+                            r.style.setProperty('--faith-mode', '0');
+
+                            var faithMode = "0";
+                            function SwitchMode() {
+                                if (faithMode == "1"){
+                                    faithMode = "0";
+                                    r.style.setProperty('--faith-mode', '0');
+                                }else{
+                                    faithMode = "1";
+                                    r.style.setProperty('--faith-mode', '1');
+                            };}
+                            
+                            document.querySelector("div#faith > #Button").onclick = SwitchMode;
+                        </script>
+                    </div>
+                    <p>Confirmé</p>
+                </div>
+                
+            </div>
+            <div id="carousel">
+                <div>
+                    <div class="template">
+                        <p></p>
+                        <div><img></div>
+                    </div>
+                </div>
+            </div>
+            <script src="Scripts/SkillsCarousel.js"></script>
+        </div>
+    </section>
+    <footer id="footer"></footer>
+    </body>
+</html>
