@@ -92,7 +92,7 @@ body {
     left:0px;
     top:4vh;
     opacity: 1;
-    /*animation: backgroundFade 9s;*/
+    animation: backgroundFade 9s;
 }
 
 #TitleDiv {
@@ -420,6 +420,18 @@ body {
     display: grid;
 }
 
+@keyframes floatingBox {
+    from {
+        margin-top: 0%;
+    }
+    50% {
+        margin-top: 10%;
+    }
+    to {
+        margin-top: 0%;
+    }
+}
+
 #ambitions .textbox{
     grid-row: 2;
     margin: auto;
@@ -428,7 +440,16 @@ body {
     background-color: #113527;
     padding : 8%;
     border-radius: 2vw;
+    animation: floatingBox 5s infinite ease-in-out;
+    animation-delay: calc(sibling-index()*0.66s);
+    transition: margin-top ease-in-out 330ms;
 }
+
+#ambitions .textbox:hover{
+    animation-play-state: paused;
+}
+
+
 
 #ambitions .textbox:first-child{
     margin-left: 0px;
