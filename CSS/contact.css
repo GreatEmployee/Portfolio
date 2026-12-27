@@ -32,6 +32,24 @@ strong {
     background-color: yellow;
 }
 
+#personalinfos > div {
+    height: 10%;
+    display: flex;
+}
+
+#personalinfos > div > img{
+    height: 100%;
+    margin-left: 10%;
+    margin-right: 0px;
+}
+
+#personalinfos > div > a{
+    margin: auto;
+    margin-left: 0px;
+}
+
+
+
 #contactme {
     background-color: orange;
     grid-column: 2;
