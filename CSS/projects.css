@@ -85,7 +85,91 @@ strong,a {
     transition: color ease-in-out var(--transition-delay);
 }
 
+section.menu {
+    margin-top: 10vh;
+    display: grid;
+    width: 70vw;
+    margin: auto;
+    margin-top: 10vh;
+    margin-bottom: 10vh;
+}
 
+section.menu > h1 {
+    margin: auto;
+    align-self: center;
+    justify-self: center;
+    grid-column: 2;
+    margin-bottom: 10%;
+    font-size: 300%;
+}
+
+section.menu > div {
+    height: 30vh;
+    background-color: rgb(
+        calc((17) * var(--dark-mode) + (211) * (1 - var(--dark-mode))),
+        calc((53) * var(--dark-mode) + (211) * (1 - var(--dark-mode))),
+        calc((39) * var(--dark-mode) + (211) * (1 - var(--dark-mode)))
+    );
+    transition: background-color ease-in-out var(--transition-delay);
+    margin: auto;
+    display: grid;
+    border-radius: 1rem;
+    border: 0.25rem black solid;
+}
+
+section.menu > div + div {
+    margin-top: -1%;
+}
+
+section.menu > div.left {
+    grid-column: 1 / span 2;
+}
+
+section.menu > div.right {
+    grid-column: 2 / span 2;
+}
+
+
+section.menu h1, section.menu p {
+    color: rgb(var(--dark-color));
+    transition: color ease-in-out var(--transition-delay);
+}
+
+section.menu p {
+    transition: color ease-in-out var(--transition-delay);
+}
+
+section.menu > div > img {
+    grid-column: 1;
+    grid-row: 1 / span 4;
+    width: 80%;
+    margin: auto;
+    margin-top: 5%;
+    margin-bottom: 5%;
+}
+section.menu > div > h1{
+    grid-column: 2;
+    grid-row: 1;
+    margin: auto;
+    margin-left: 0px;
+}
+
+section.menu > div > p {
+    grid-column: 2;
+    grid-row: 2 / span 2;
+    align-self: center;
+    margin: auto;
+    margin-left: 5%;
+    margin-right: 5%;
+    font-size: x-large;
+ }
+
+section.menu > div > a {
+    grid-column: 2;
+    grid-row: 4;
+    margin: auto;
+    margin-right: 5%;
+  }
 
 
 .content {

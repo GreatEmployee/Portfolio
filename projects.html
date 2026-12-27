@@ -47,12 +47,60 @@
         </section>
 
         <section id="personal" class="menu">
+            <h1>Projets Personnels</h1>
             <div id="reverseMenu" class="left">
                 <img src="Images/reverse_menu.png">
-                <h1>Ingénieurie inverse</h1>
-                <a>L'ingénierie inverse est une discipline niche mais très utile sous de nombreux aspects. Constamment en recherche de défis, je m'y essaie à un petit niveau.</a>
+                <h1>Ingénierie inverse</h1>
+                <p>L'ingénierie inverse est une discipline niche mais très utile sous de nombreux aspects. Constamment en recherche de défis, je m'y essaie à un petit niveau.</p>
+            </div>
+            <div id="smoothKeyboardMenu" class="right">
+                <img src="Images/smoothKeyboard_preview.png">
+                <h1>Clavier lisse DIY</h1>
+                <p>Périphérique indispensable, le clavier peut devenir très complexe à concevoir. C'est un projet que j'ai toujours voulu réaliser</p>
+            </div>
+            <div id="programmationMenu" class="left">
+                <img src="Images/programmationProjects_preview.png">
+                <h1>Programmation</h1>
+                <p>Depuis plus de 6 ans, j'explore les possibilités de la programmation à travers de multiples mini-projets.</p>
             </div>
         </section>
+        <section id="robotics" class="menu">
+            <h1>Projets Robotiques</h1>
+            <div id="namecMenu" class="left">
+                <img src="Images/namec_preview.jpg">
+                <h1>NAMeC team</h1>
+                <p>NAMeC est une équipe de robotique bordelaise. Nous compétons en ligue SSL de la Robocup Internationale</p>
+            </div>
+            <div id="hackathonMenu" class="right">
+                <img src="Images/hackathon2025_preview.jpg">
+                <h1>Hackathon 2025</h1>
+                <p>J'ai eu la chance de pouvoir suivre un diplôme universitaire de robotique. Parmi les nombreuses mises en pratique des enseignements, nous avons pu faire un Hackathon</p>
+            </div>
+        </section>
+        <section id="BUT" class="menu">
+            <h1>Projets du BUT</h1>
+            <div id="radiogonometryMenu" class="left">
+                <img src="Images/radiogonometry_preview.jpg">
+                <h1>Concours RadioGoniométrique</h1>
+                <p>Votre mission, si vous l'acceptez : Retrouvez toutes les balises émettrices disséminées dans l'enceinte de l'université...</p>
+            </div>
+            <div id="sumoMenu" class="right">
+                <img src="Images/robotSumo_preview.png">
+                <h1>Robot SUMO</h1>
+                <p>Vous avez déjà combattu contre un sumo ? Nous non plus, alors à l'IUT nous avons créé un robot autonome pour combattre à notre place!</p>
+            </div>
+        </section>
+        <script>
+            $(document).ready(function() {
+                const menuDiv = document.querySelectorAll('section.menu > div');
+                for(var i=0; i < menuDiv.length; i++){
+                    menuDiv[i].appendHTML("<a>En savoir plus...</a>");
+                    menuDiv[i].querySelector('a').onclick = function (event) {
+                        window.location = '#'+event.target.parentElement.id.replace('Menu','');
+                    }
+                }
+            });
+        </script>
 
         <section id="reverse" class="content">
             <div id="separation"></div>
@@ -86,7 +134,7 @@
             </div>
         </section>
         
-        <section id="smoothKeeyboard" class="content">
+        <section id="smoothKeyboard" class="content">
             <div id="separation"></div>
             <strong id="title" class="right">Clavier lisse DIY</strong>
             <div>
