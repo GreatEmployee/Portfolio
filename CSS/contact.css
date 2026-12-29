@@ -3,6 +3,11 @@ section#title {
     display: flex;
 }
 
+strong{
+    color: rgb(var(--dark-color));
+    transition: color ease-in-out var(--transition-delay);
+}
+
 strong {
     font-size: 10rem;
     margin: auto;
@@ -30,20 +35,45 @@ strong {
     grid-column: 1;
     grid-row: 1;
     background-color: yellow;
-}
-
-#personalinfos > div {
-    height: 10%;
     display: flex;
 }
 
-#personalinfos > div > img{
-    height: 100%;
-    margin-left: 10%;
-    margin-right: 0px;
+
+#personalinfos > div{
+    justify-self: center;
+    align-self: center;
+    margin: auto;
+    width: 90%;
+    height: 75%;
+    display: grid;
 }
 
-#personalinfos > div > a{
+#personalinfos > div > div{
+    height: 100%;
+    width: 100%;
+    grid-column: 1;
+    margin: auto;
+    display: inline-flex;
+}
+
+#personalinfos div:has(> img){
+    display: flex;
+    height: 100%;
+    margin: 0px;
+    aspect-ratio: 1;
+    position: relative;
+    justify-content: center;
+}
+
+#personalinfos img{
+    position: absolute;
+    height: 80%;
+    width: auto;
+    align-self: center;
+    margin: auto;
+}
+
+#personalinfos > div > div > a{
     margin: auto;
     margin-left: 0px;
 }
@@ -54,4 +84,51 @@ strong {
     background-color: orange;
     grid-column: 2;
     grid-row: span 2;
+}
+
+
+
+/*TEMP*/
+
+@keyframes underConstructionTapeAnimation {
+    from {
+        background: repeating-linear-gradient(
+            45deg, yellow,
+            yellow 20px,
+            red 20px,
+            red 40px
+        );
+    }
+    to {
+        background: repeating-linear-gradient(
+            45deg, red,
+            red 20px,
+            yellow 20px,
+            yellow 40px
+        );
+    }
+
+}
+
+section#constructionTape{
+    height: 10vh;
+    width: 100%;
+    background: repeating-linear-gradient(
+        45deg, red,
+        red 20px,
+        yellow 20px,
+        yellow 40px
+    );
+    animation: underConstructionTapeAnimation 1.5s linear infinite;
+    margin-bottom: 10vh;
+    display: flex;
+}
+
+section#constructionTape > h1 {
+    margin: auto;
+    justify-self: center;
+    --shadow-color : white;
+    paint-order: stroke fill;
+    -webkit-text-stroke: 10px var(--shadow-color);
+    -webkit-text-stroke-color: var(--shadow-color);
 }
