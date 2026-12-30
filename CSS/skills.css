@@ -187,10 +187,12 @@ section#skills div#faith > p{
 }
 
 section#skills div#skillslist dt, section#skills div#skillslist dd {
-    color: rgb(
-        calc( ( (42)*var(--l)/100 + (237)*(1 - var(--l)/100) ) * var(--faith-mode) + (255*var(--dark-mode)) * (1 - var(--faith-mode)) ),
-        calc( ( (155)*var(--l)/100 + (168)*(1 - var(--l)/100) ) * var(--faith-mode) + (255*var(--dark-mode)) * (1 - var(--faith-mode)) ),
-        calc( ( (48)*var(--l)/100 + (83)*(1 - var(--l)/100) ) * var(--faith-mode) + (255*var(--dark-mode)) * (1 - var(--faith-mode)) ));
+    --faith-mode-inner: calc( var(--faith-mode) * ( var(--l, 0) - var(--l, 1) + 1 ) );
+    --color: rgb(
+        calc( ( (42)*var(--l, 0)/100 + (237)*(1 - var(--l, 0)/100) ) * var(--faith-mode-inner) + (255*var(--dark-mode)) * (1 - var(--faith-mode-inner)) ),
+        calc( ( (155)*var(--l, 0)/100 + (168)*(1 - var(--l, 0)/100) ) * var(--faith-mode-inner) + (255*var(--dark-mode)) * (1 - var(--faith-mode-inner)) ),
+        calc( ( (48)*var(--l, 0)/100 + (83)*(1 - var(--l, 0)/100) ) * var(--faith-mode-inner) + (255*var(--dark-mode)) * (1 - var(--faith-mode-inner)) ));
+    color: var(--color);
 }
 
 #carousel {
@@ -222,7 +224,6 @@ section#skills div#skillslist dt, section#skills div#skillslist dd {
     }
 }
 
-/*CarouselScroll linear 140s infinite, */
 .carouselLine {
     height: 10vh;
     display: flex;
