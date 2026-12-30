@@ -99,7 +99,7 @@ header a:hover {
 .menu .dropdownBox svg{
     height: 2rem;
     width: 2rem;
-    stroke: rgb(var(--dark-color));
+    stroke: rgb(var(--darker-color));
     transition: transform ease-in-out 200ms, stroke ease-in-out var(--transition-delay);
 }
 
@@ -111,7 +111,7 @@ header a:hover {
     left: 1vw;
     top: 2vh;
     position: fixed;
-    border: solid rgb(var(--dark-color));
+    border: solid rgb(var(--darker-color));
     transition: border ease-in-out var(--transition-delay);
     border-radius: 4vh;
 }
@@ -124,7 +124,7 @@ header a:hover {
 	top: 50%;
     left: calc(25% + 50%*var(--dark-mode));
 	transform: translate(-50%, -50%);
-    background-color: rgb(var(--dark-color));
+    background-color: rgb(var(--darker-color));
     transition: left ease-in-out var(--transition-delay), background-color ease-in-out var(--transition-delay);
 }
 

@@ -437,7 +437,7 @@ body {
     margin: auto;
     margin-top: 0px;
     width: 15vw;
-    background-color: #113527;
+    background-color: rgb(var(--darker-color));
     padding : 8%;
     border-radius: 2vw;
     animation: floatingBox 5s infinite ease-in-out;

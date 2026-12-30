@@ -44,7 +44,8 @@ class Vector2 {
 }
 
 var points = [];
-const pointColor = "rgb(211,211,211)";
+var pointColor = "rgb(211,211,211)";
+var lineColor = "0,0,0";
 const pointVelocityFactor = .3;
 const pointMaxSpeed = 100;
 const pointMinSpeedForFriction = 1;
@@ -134,7 +135,7 @@ function drawLine(ctx, p1, p2) {
     if (length*8 > diagonalLength)return;
     var lineWidth = Math.max((1 - ( 8*(length/diagonalLength) )**2 ), 0);
 
-    ctx.strokeStyle = `rgb(100,100,255, ${lineWidth**2})`;
+    ctx.strokeStyle = `rgb(${lineColor}, ${lineWidth**2})`;
     ctx.lineWidth = 10 * lineWidth;
     ctx.moveTo(p1.position.x, p1.position.y);
     ctx.lineTo(p2.position.x, p2.position.y);
@@ -151,9 +152,28 @@ function getCursorPosition() {
     if (isNaN(cursorPosition.position.y))cursorPosition.position.y=0;
 }
 
+function getColor(selector, background){
+    var style = getComputedStyle(document.querySelector(selector));
+    if (background){
+        var color = style.backgroundColor;
+    } else {
+        var color = style.color;
+    }
+    color = color.replace("rgb","").replace("(","").replace(")","").replace("a","").split(",");
+    if (color.length > 3){color.pop();};
+    return color.join(",");
+}
+
+function updateColors() {
+    pointColor = "rgb("+getColor("section#ambitions > div > div > div", background=true)+")";
+    lineColor = getColor("section#ambitions > div > strong", background=false);
+
+}
+
 function draw() {
 
     getCursorPosition();
+    updateColors();
     
     var ctx = canvas.getContext("2d");
     ctx.reset();
