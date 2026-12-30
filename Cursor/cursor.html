@@ -4,9 +4,20 @@
         <script>
             var cursor = document.querySelector('#CursorDiv');
             var cursors = getComputedStyle(cursor);
+
+            function inertia(i){
+                if (i<=0){return 0};
+                setTimeout(() => {
+                    cursor.style.setProperty('--rotation', ( parseFloat(cursors.getPropertyValue('--rotation').replace("deg","")) + 5 ).toString() + 'deg');
+                    inertia(i-1);
+                },50
+                )
+            }
+
             function update(e) {
                 cursor.style.setProperty('--position-x', e.pageX.toString() + 'px');
                 cursor.style.setProperty('--position-y', e.clientY.toString() + 'px');
+                inertia(2);
             }
             
             window.addEventListener("pointermove", update);
