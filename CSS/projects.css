@@ -5,11 +5,7 @@ strong,a {
 
 #quote {
     margin-top: 9vh;
-    background-color: rgb(
-        calc((17) * var(--dark-mode) + (211) * (1 - var(--dark-mode))),
-        calc((53) * var(--dark-mode) + (211) * (1 - var(--dark-mode))),
-        calc((39) * var(--dark-mode) + (211) * (1 - var(--dark-mode)))
-    );
+    background-color: rgb(var(--dark-color));
     height: 30vh;
     display: flex;
     transition: background-color ease-in-out var(--transition-delay);
@@ -29,7 +25,7 @@ strong,a {
     font-weight: 400;
     font-style: normal;
     font-size: 3rem;
-    color: rgb(var(--dark-color));
+    color: rgb(var(--light-color));
     transition: color ease-in-out var(--transition-delay);
 }
 
@@ -44,12 +40,16 @@ strong,a {
     }
 }
 
-#quote div > p:first-child, #quote div > p:last-child {
+@keyframes quotes{
+    from {opacity: 0;}
+    70% {opacity: 0;}
+    to {opacity: 1;}
+}
+#quote div > p:first-child, #quote div > p:last-child, #quote > p {
+    transition: color ease-in-out var(--transition-delay);
+    animation: quotes linear 3.5s;
     opacity: 1;
-    transition: opacity 1s 1s;
-    @starting-style {
-        opacity: 0;
-    }
+    
 }
 
 @keyframes cursor-animation {
@@ -76,11 +76,7 @@ strong,a {
 
 #quote > p {
     margin: auto;
-    color: rgb(
-        calc((54) * var(--dark-mode) + (150) * (1 - var(--dark-mode))),
-        calc((110) * var(--dark-mode) + (150) * (1 - var(--dark-mode))),
-        calc((88) * var(--dark-mode) + (150) * (1 - var(--dark-mode)))
-    );
+    color: rgb(var(--darker-color));
     transform: translate(0px, 500%);
     transition: color ease-in-out var(--transition-delay);
 }
@@ -105,16 +101,12 @@ section.menu > h1 {
 
 section.menu > div {
     height: 30vh;
-    background-color: rgb(
-        calc((17) * var(--dark-mode) + (211) * (1 - var(--dark-mode))),
-        calc((53) * var(--dark-mode) + (211) * (1 - var(--dark-mode))),
-        calc((39) * var(--dark-mode) + (211) * (1 - var(--dark-mode)))
-    );
-    transition: background-color ease-in-out var(--transition-delay);
+    background-color: rgb(var(--light-color));
+    transition: background-color ease-in-out var(--transition-delay), border ease-in-out var(--transition-delay);
     margin: auto;
     display: grid;
     border-radius: 1rem;
-    border: 0.25rem black solid;
+    border: 0.25rem rgb(var(--dark-color)) solid;
 }
 
 section.menu > div + div {
@@ -144,8 +136,7 @@ section.menu > div > img {
     grid-row: 1 / span 4;
     width: 80%;
     margin: auto;
-    margin-top: 5%;
-    margin-bottom: 5%;
+    align-self: center;
 }
 section.menu > div > h1{
     grid-column: 2;
@@ -169,6 +160,7 @@ section.menu > div > a {
     grid-row: 4;
     margin: auto;
     margin-right: 5%;
+    color: rgb(var(--darker-color));
   }
 
 
@@ -183,7 +175,8 @@ section.menu > div > a {
     width: 80%;
     height: 5px;
     border-radius: 2.5px;
-    background-color: grey;
+    background-color: rgb(var(--darker-color));
+    transition: background-color ease-in-out var(--transition-delay);
     margin: auto;
     align-self: center;
     margin-top: 10vh;

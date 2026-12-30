@@ -93,10 +93,14 @@
         <script>
             $(document).ready(function() {
                 const menuDiv = document.querySelectorAll('section.menu > div');
+                console.log(menuDiv);
                 for(var i=0; i < menuDiv.length; i++){
-                    menuDiv[i].appendHTML("<a>En savoir plus...</a>");
-                    menuDiv[i].querySelector('a').onclick = function (event) {
-                        window.location = '#'+event.target.parentElement.id.replace('Menu','');
+                    menuDiv[i].innerHTML += "<a>En savoir plus...</a>";
+                    const clickableElements = ["a", "img", "h1"];
+                    for (var v = 0; v < clickableElements.length; v++){
+                        menuDiv[i].querySelector(clickableElements[v]).onclick = function (event) {
+                            window.location = '#'+event.target.parentElement.id.replace('Menu','');
+                        }
                     }
                 }
             });
